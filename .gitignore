@@ -1,0 +1,3 @@
+node_modules/
+# Secret database username and password
+.env
