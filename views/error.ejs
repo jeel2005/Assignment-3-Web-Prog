@@ -1,0 +1,15 @@
+<%# Display error message, status and stack based on CRUD_Part-1 (error.ejs). %>
+<%- include partials/header.ejs %>
+<%- include partials/main_nav.ejs %>
+
+<main class="flex-grow-1">
+  <div class="container my-4">
+    <h1><%= message %></h1>
+    <h2><%= error.status %></h2>
+    <pre><%= error.stack %></pre>
+    <%# The link back home %>
+    <a href="/home" class="btn btn-brand">Back to Home</a>
+  </div>
+</main>
+
+<%- include partials/footer.ejs %>

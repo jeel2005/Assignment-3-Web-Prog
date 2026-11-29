@@ -1,0 +1,38 @@
+<%# Include shared partials (CRUD_Part-1, views/Books/list.ejs). %>
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="flex-grow-1">
+  <div class="container my-4">
+    <div class="row">
+      <div class="col-md-8 col-lg-6 mx-auto">
+
+        <h1>Delete Recipe</h1>
+
+        <%# Delete confirmation page styled with Bootstrap alerts and buttons. %>
+        <!--Confirmation message-->
+        <div class="alert alert-warning">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          Are you sure you want to delete <strong><%= recipe.name %></strong>? This cannot be undone.
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <span class="badge badge-category mb-2"><%= recipe.category %></span>
+            <h2 class="h5"><%= recipe.name %></h2>
+            <p><%= recipe.description %></p>
+            <p class="cook-time mb-0"><i class="fa-regular fa-clock"></i> <%= recipe.cookTime %> min</p>
+          </div>
+        </div>
+
+        <form method="post" action="/recipes/delete/<%= recipe._id %>">
+          <button type="submit" class="btn btn-danger">Yes, delete it</button>
+          <a href="/recipes" class="btn btn-outline-secondary">No, go back</a>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include ../partials/footer.ejs %>

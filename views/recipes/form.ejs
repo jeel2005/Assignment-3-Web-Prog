@@ -1,0 +1,58 @@
+<%# Includes and for loop based on CRUD_Part-1 (views/Books/list.ejs). %>
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="flex-grow-1">
+  <div class="container my-4">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+
+        <h1><%= heading %></h1>
+
+        <%# Shared form for adding and editing recipes (Chapter 9 slides), styled with Bootstrap. %>
+        <form method="post" action="<%= action %>">
+          <div class="mb-3">
+            <label for="name" class="form-label">Recipe name</label>
+            <input type="text" class="form-control" id="name" name="name" value="<%= item.name %>" required>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="category" class="form-label">Category</label>
+              <select class="form-select" id="category" name="category" required>
+                <% for(let count=0;count<categories.length;count++) { %>
+                  <option value="<%= categories[count] %>" <%= item.category == categories[count] ? 'selected' : '' %>><%= categories[count] %></option>
+                <% } %>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="cookTime" class="form-label">Cooking time (minutes)</label>
+              <input type="number" class="form-control" id="cookTime" name="cookTime" value="<%= item.cookTime %>" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Short description (optional)</label>
+            <input type="text" class="form-control" id="description" name="description" value="<%= item.description %>">
+          </div>
+
+          <div class="mb-3">
+            <label for="ingredients" class="form-label">Ingredients (one per line)</label>
+            <textarea class="form-control" id="ingredients" name="ingredients" rows="6" required><%= item.ingredients %></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="instructions" class="form-label">Instructions</label>
+            <textarea class="form-control" id="instructions" name="instructions" rows="6" required><%= item.instructions %></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-brand">Save</button>
+          <a href="/recipes" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include ../partials/footer.ejs %>

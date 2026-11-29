@@ -1,0 +1,21 @@
+<%# Home page with shared header, nav and footer based on CRUD_Part-1 (views/index.ejs). %>
+<%- include partials/header.ejs %>
+<%- include partials/main_nav.ejs %>
+
+<main class="flex-grow-1">
+
+  <%# The splash section is my own layout (Bootstrap classes) %>
+  <!--Splash section-->
+  <section class="hero text-center">
+    <div class="container">
+      <img src="/Content/logo.svg" width="110" height="110" alt="<%= siteName %> logo" class="mb-3">
+      <h1 class="display-4 fw-bold"><%= siteName %></h1>
+      <p class="lead mb-4">Save, browse and share your favorite recipes in one place.</p>
+      <a class="btn btn-brand btn-lg" href="/recipes"><i class="fa-solid fa-book-open"></i> Browse Recipes</a>
+      <a class="btn btn-outline-brand btn-lg" href="/recipes/add"><i class="fa-solid fa-plus"></i> Add a Recipe</a>
+    </div>
+  </section>
+
+</main>
+
+<%- include partials/footer.ejs %>

@@ -1,0 +1,17 @@
+<%# Based on header.ejs from CRUD_Part-1. %>
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%# Display the page title using EJS (CRUD_Part-1, header.ejs). %>
+    <title><%= title %> - <%= siteName %></title>
+  <!-- Bootstrap 5 and Font Awesome installed through npm.
+     My own CSS loads last to override Bootstrap styles. -->
+    <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/@fortawesome/fontawesome-free/css/all.min.css"/>
+    <link rel="stylesheet" href="/Content/app.css" />
+    <%# Bootstrap bundle with Popper for the mobile menu. %>
+    <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  </head>
+  <body class="d-flex flex-column min-vh-100">

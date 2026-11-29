@@ -1,0 +1,30 @@
+<%# Navbar based on main_nav.ejs from CRUD_Part-1. %>
+<!--navbar-->
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="/Content/logo.svg" width="40" height="40" alt="<%= siteName %> logo" class="me-2">
+      <span><%= siteName %></span>
+    </a>
+    <%# Menu toggle button from Bootstrap (getbootstrap.com). %>
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <%# Highlight the current page using a ternary operator (CRUD_Part-1 and Chapter 8 slides). %>
+          <a class="nav-link <%= title == 'Home' ? 'active' : '' %>" href="/home"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= title == 'Recipes' ? 'active' : '' %>" href="/recipes"><i class="fa-solid fa-book-open"></i> Recipes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= title == 'Add Recipe' ? 'active' : '' %>" href="/recipes/add"><i class="fa-solid fa-plus"></i> Add Recipe</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

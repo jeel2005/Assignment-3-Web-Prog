@@ -1,0 +1,40 @@
+<%# Include tags and display recipe fields using EJS (CRUD_Part-1, views/Books/list.ejs). %>
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+
+<main class="flex-grow-1">
+  <div class="container my-4">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+
+        <a href="/recipes" class="text-decoration-none"><i class="fa-solid fa-arrow-left"></i> Back to all recipes</a>
+
+        <span class="badge badge-category d-block w-auto mt-3 mb-2" style="max-width: max-content;"><%= recipe.category %></span>
+        <h1><%= recipe.name %></h1>
+        <p class="lead"><%= recipe.description %></p>
+        <p class="cook-time"><i class="fa-regular fa-clock"></i> Cooking time: <%= recipe.cookTime %> minutes</p>
+
+        <h2 class="h4 mt-4">Ingredients</h2>
+        <%# forEach() from Chapter 10 and split() from Chapter 8. The layout is my own. %>
+        <ul>
+          <% recipe.ingredients.split('\n').forEach(line => { %>
+            <% if (line.trim() != '') { %>
+              <li><%= line.trim() %></li>
+            <% } %>
+          <% }); %>
+        </ul>
+
+        <h2 class="h4 mt-4">Instructions</h2>
+        <p class="recipe-text"><%= recipe.instructions %></p>
+
+        <div class="mt-4">
+          <a class="btn btn-outline-brand" href="/recipes/edit/<%= recipe._id %>"><i class="fa-solid fa-pen"></i> Edit</a>
+          <a class="btn btn-outline-danger" href="/recipes/delete/<%= recipe._id %>"><i class="fa-solid fa-trash"></i> Delete</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include ../partials/footer.ejs %>
