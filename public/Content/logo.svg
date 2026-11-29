@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="The Recipe Box logo">
+  <circle cx="50" cy="50" r="47" fill="#FBF1E5" stroke="#B5452F" stroke-width="4"/>
+  <path d="M42 33 Q38 27 42 21 M50 33 Q46 27 50 19 M58 33 Q54 27 58 21" fill="none" stroke="#B5452F" stroke-width="3" stroke-linecap="round"/>
+  <rect x="45" y="38" width="10" height="6" rx="3" fill="#5A2A20"/>
+  <path d="M30 48 H70 V64 Q70 76 58 76 H42 Q30 76 30 64 Z" fill="#B5452F"/>
+  <path d="M30 55 H22 M70 55 H78" stroke="#B5452F" stroke-width="5" stroke-linecap="round"/>
+  <rect x="26" y="43" width="48" height="6" rx="3" fill="#5A2A20"/>
+</svg>
